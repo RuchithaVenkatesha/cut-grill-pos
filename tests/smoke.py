@@ -69,7 +69,7 @@ def run():
 
         try:
             proc = start()
-            for route in ["/", "/signup", "/login", "/order", "/kitchen", "/admin", "/shop"]:
+            for route in ["/", "/signup", "/setup-organization", "/login", "/order", "/kitchen", "/admin", "/shop"]:
                 check("SPA route " + route, '<div id="root">' in call("GET", route))
             call("GET", "/api/does-not-exist", expected=404)
             call("GET", "/assets/does-not-exist.js", expected=404)
@@ -82,13 +82,26 @@ def run():
                 return call("POST", "/api/auth/login", {"username": username, "password": "counter123"})["access_token"]
             admin, server, manager = login("j.admin"), login("ana.reyes"), login("marcus.hale")
             check("Demo role logins")
-            owner = call("POST", "/api/auth/signup", {"username": "smoke.owner", "full_name": "Smoke Owner",
-                         "email": "smoke@example.com", "password": "SmokeExample123!"})
             call("POST", "/api/auth/signup", {"username": "smoke.owner", "full_name": "Duplicate",
-                 "email": "smoke@example.com", "password": "SmokeExample123!"}, expected=400)
-            check("Signup and duplicate-account handling")
-            call("POST", "/api/auth/signup", {"username": "short", "full_name": "Short",
-                 "email": "short@example.com", "password": "x"}, expected=422)
+                 "email": "smoke@example.com", "password": "SmokeExample123!"}, expected=410)
+            inquiry_data = {"business_name": "  Smoke Market  ", "business_type": "Grocery store",
+                            "contact_name": "Smoke Owner", "email": "smoke@example.com",
+                            "phone": "+1 555 0100", "location": "Denver, USA", "details": "Inventory and checkout"}
+            inquiry = call("POST", "/api/organizations/inquiries", inquiry_data, expected=201)
+            check("Inquiry saved without claiming email delivery", inquiry["notification_status"] == "not_configured"
+                  and inquiry["contact_email"] == "contact@codevirt.com" and "access_token" not in inquiry)
+            with sqlite3.connect(Path(tmp) / "data/cutgrill.db") as db:
+                stored = db.execute("SELECT business_name, email, notification_status FROM organization_inquiries WHERE id=?",
+                                    (inquiry["reference"],)).fetchone()
+                check("Inquiry persists trimmed contact details", stored == ("Smoke Market", "smoke@example.com", "not_configured"))
+                check("Organization inquiry creates no staff account", db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 4)
+            for invalid in [{"business_name": "   "}, {"email": "invalid"}, {"business_type": "unsupported"},
+                            {"details": "x" * 1001}, {"password": "DoNotAcceptPasswords"}]:
+                call("POST", "/api/organizations/inquiries", {**inquiry_data, **invalid}, expected=422)
+            check("Organization inquiry validates business and contact fields")
+            call("GET", "/api/organizations/inquiries", expected=404)
+            call("GET", "/api/organizations/inquiries/" + inquiry["reference"], expected=404)
+            check("Saved contact details have no public read endpoint")
             menu = call("GET", "/api/menu/items")
             item = next(i for i in menu if i["track_stock"])
             iid, stock = item["id"], item["stock_qty"]
@@ -96,7 +109,7 @@ def run():
                  "category_id": item["category_id"]}, admin, expected=422)
             call("POST", "/api/menu/items", {"name": "Invalid", "price": 1,
                  "category_id": "missing"}, admin, expected=400)
-            check("Input validation for passwords, prices, and categories")
+            check("Input validation for prices and categories")
 
             def new_order():
                 return call("POST", "/api/orders", {"table_number": "Smoke table"}, server)["id"]
@@ -161,8 +174,8 @@ def run():
             asyncio.run(live_checks())
 
             with sqlite3.connect(Path(tmp) / "data/cutgrill.db") as db:
-                db.execute("UPDATE users SET created_at=? WHERE id=?", ((datetime.utcnow()-timedelta(days=8)).isoformat(' '), owner["user_id"]))
-            token = owner["access_token"]
+                db.execute("UPDATE users SET created_at=?, subscribed=0 WHERE username='j.admin'", ((datetime.utcnow()-timedelta(days=8)).isoformat(' '),))
+            token = admin
             check("Expired trial status", call("GET", "/api/auth/trial-status", token=token)["expired"])
             call("POST", "/api/orders", {"table_number": "Blocked"}, token, expected=402)
             call("POST", "/api/auth/subscribe", token=token)
@@ -173,6 +186,9 @@ def run():
             proc = start()
             check("Sessions survive restart with durable DATA_DIR", call("GET", "/api/auth/trial-status", token=admin)["subscribed"])
             check("Seed data remains idempotent", len(call("GET", "/api/menu/categories")) == 2)
+            with sqlite3.connect(Path(tmp) / "data/cutgrill.db") as db:
+                check("Organization request survives restart", db.execute("SELECT COUNT(*) FROM organization_inquiries WHERE id=?",
+                                                                         (inquiry["reference"],)).fetchone()[0] == 1)
             print(json.dumps({"passed": len(checks), "checks": checks}, indent=2))
         except Exception:
             log.flush()

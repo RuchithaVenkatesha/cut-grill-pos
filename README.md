@@ -67,7 +67,8 @@ python run.py
 
 Open http://127.0.0.1:7860. The single process serves these routes:
 
-- `/signup` and `/login`: trial registration and role-based login
+- `/login`: existing owner/staff login screen; controls temporarily disabled in the preview
+- `/setup-organization`: organization setup inquiry; `/signup` redirects here
 - `/explore/restaurant`: restaurant features and an optional bar preview
 - `/explore/store`: grocery store features
 - `/explore/restaurant/demo` and `/explore/store/demo`: interactive sample demos
@@ -85,7 +86,7 @@ separate frontend/backend Space is needed.
 
 ## Explore without an account
 
-Choose **Explore application** on the login or signup page, then select
+Choose **Explore application** on the login or organization setup page, then select
 Restaurant or Grocery Store to open its feature page. **Try it out** starts
 an interactive demo; individual feature links open the relevant demo workflow.
 
@@ -145,9 +146,32 @@ With the default `SEED_DEMO_DATA=true`, all four demo accounts use `counter123`:
 | priya.nair | Kitchen |
 | j.admin | Admin |
 
-A new signup creates an owner/admin with a seven-day trial. This is a shared,
-single-restaurant demonstration: accounts share the menu and orders. It is not
-a multi-tenant SaaS product.
+New businesses request onboarding through **Set up your organization**. This
+saves their business/contact details without creating a staff account, issuing
+credentials, or starting a trial. Staff login controls are temporarily disabled
+in the preview, with public demos and setup inquiries available. This is a UI
+preview setting (`STAFF_LOGIN_ENABLED` in `LoginPage.jsx`), not an API access
+restriction: backend authentication and existing sessions are unchanged.
+The legacy `POST /api/auth/signup` now returns `410 Gone`.
+
+The staff POS remains a shared, single-restaurant demonstration: accounts share
+the menu and orders. The inquiry flow does not provision isolated organization
+workspaces or implement a multi-tenant SaaS product.
+
+### Organization setup inquiries
+
+The public `POST /api/organizations/inquiries` endpoint validates and saves
+business name/type, contact name/email, and optional phone/location/setup needs.
+There is no public endpoint for reading saved contact details. Configure SMTP
+to notify CodeVirt; the response reports whether the mail server accepted the
+notification, delivery was unavailable, or delivery failed. A sent notification
+shows the follow-up confirmation. Otherwise the UI provides a prepared email
+to `contact@codevirt.com`, copyable request details, and an explicit reminder
+that the user must send the draft. Opening the draft does not send it.
+
+Local SMTP is unconfigured. Requests save locally, but CodeVirt is not notified
+until the user sends the prepared email. Pending/failed requests remain in the
+database with their notification status; there is no automatic retry worker.
 
 ## Runtime configuration
 
@@ -161,12 +185,14 @@ Set variables/secrets in the Hugging Face Space Settings as needed:
 | `DATABASE_URL` | Optional SQLAlchemy async database URL. SQLite is the default; PostgreSQL URLs use the included asyncpg driver. |
 | `SEED_DEMO_DATA` | Set `false` to omit the four demo users in a new database. |
 | `CORS_ORIGINS` | Optional comma-separated origins for a separately hosted frontend. Same-origin deployment needs no setting. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Optional SMTP settings for signup/trial notifications. |
-| `ALERT_FROM_EMAIL`, `SIGNUP_ALERT_TO_EMAIL` | Optional sender and business-owner notification recipient. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Optional SMTP settings for organization inquiries and existing trial notifications. |
+| `ALERT_FROM_EMAIL` | Optional sender; defaults to the SMTP username. |
+| `ORGANIZATION_INQUIRY_TO_EMAIL` | Inquiry recipient; defaults to `contact@codevirt.com`. The manual email fallback uses the public CodeVirt contact address. |
 
 Keep passwords, signing secrets, and database URLs in Space Secrets rather than
 in the repository. SMTP delivery depends on credentials and hosting-provider
-network access; signup works when SMTP is unconfigured.
+network access. Inquiries remain saved when SMTP is unavailable; the UI asks the
+user to send the email fallback instead of claiming CodeVirt was notified.
 
 ### Data persistence
 
@@ -184,6 +210,7 @@ After installing dependencies and building the frontend:
 
 ```bash
 python tests/smoke.py
+python tests/test_notifications.py
 ```
 
 Run the frontend demo behavior checks from `cutgrill-frontend`:
@@ -195,7 +222,8 @@ npm run lint
 ```
 
 The test starts a disposable local server and database, disables outbound email,
-and checks routing, authentication, orders, stock validation, kitchen WebSockets,
+and checks organization inquiry validation/persistence/privacy, retired signup,
+routing, authentication, orders, stock validation, kitchen WebSockets,
 public checkout, menu administration, void roles, trial expiry/unlock, and restart
 behavior. It leaves the normal app database untouched.
 

@@ -27,16 +27,6 @@ export function AuthProvider({ children }) {
     [persist]
   );
 
-  const signup = useCallback(
-    async (payload) => {
-      const res = await api.signup(payload);
-      const userInfo = { userId: res.user_id, fullName: res.full_name, role: res.role };
-      persist(res.access_token, userInfo);
-      return userInfo;
-    },
-    [persist]
-  );
-
   const logout = useCallback(() => {
     setAccessToken(null);
     try { localStorage.removeItem("cutgrill_user"); } catch { /* Storage may be restricted. */ }
@@ -49,7 +39,7 @@ export function AuthProvider({ children }) {
   }, [logout]);
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

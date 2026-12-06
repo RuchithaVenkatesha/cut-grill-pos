@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./lib/auth";
 import LoginPage from "./pages/LoginPage";
-import SignupPage from "./pages/SignupPage";
+import OrganizationSetupPage from "./pages/OrganizationSetupPage";
 import OrderScreen from "./pages/OrderScreen";
 import KitchenDisplay from "./pages/KitchenDisplay";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -21,7 +21,8 @@ function AppRoutes() {
     <Routes>
       <Route path="/shop" element={<Storefront />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/setup-organization" element={<OrganizationSetupPage />} />
+      <Route path="/signup" element={<Navigate to="/setup-organization" replace />} />
       <Route path="/explore/:business" element={<ExplorePage />} />
       <Route path="/explore/:business/demo" element={<DemoPage />} />
       <Route

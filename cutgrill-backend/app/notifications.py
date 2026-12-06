@@ -15,21 +15,18 @@ ALERT_FROM_EMAIL = os.getenv("ALERT_FROM_EMAIL", SMTP_USERNAME)
 
 # contact@codevirt.com is the business owner's address — not a secret, safe as a default.
 SIGNUP_ALERT_TO_EMAIL = os.getenv("SIGNUP_ALERT_TO_EMAIL", "contact@codevirt.com")
+ORGANIZATION_INQUIRY_TO_EMAIL = os.getenv("ORGANIZATION_INQUIRY_TO_EMAIL", "contact@codevirt.com")
 
 
-def _send_email(to_email: str, subject: str, body: str) -> None:
+def _send_email(to_email: str, subject: str, body: str) -> str:
     """
     Core send, shared by every alert type. Never raises — a mail server hiccup
-    must never break or delay the request that triggered it. Logs a clear
-    'would send' line when SMTP isn't configured, so local dev needs no
-    real credentials to exercise the code path.
+    must never break the request that triggered it. The result distinguishes
+    mail-server acceptance from unavailable/failed delivery. Do not log contact details.
     """
     if not (SMTP_HOST and SMTP_USERNAME and SMTP_PASSWORD and to_email):
-        logger.info(
-            "SMTP not configured — alert skipped (would send to %s): %s | %s",
-            to_email, subject, body.replace("\n", " "),
-        )
-        return
+        logger.info("SMTP not configured — notification skipped: %s", subject)
+        return "not_configured"
 
     msg = MIMEText(body)
     msg["Subject"] = subject
@@ -40,10 +37,26 @@ def _send_email(to_email: str, subject: str, body: str) -> None:
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10) as server:
             server.starttls()
             server.login(SMTP_USERNAME, SMTP_PASSWORD)
-            server.sendmail(ALERT_FROM_EMAIL, [to_email], msg.as_string())
+            refused = server.sendmail(ALERT_FROM_EMAIL, [to_email], msg.as_string())
+            if refused:
+                return "failed"
         logger.info("Email sent to %s: %s", to_email, subject)
+        return "sent"
     except Exception:
         logger.exception("Failed to send email to %s: %s", to_email, subject)
+        return "failed"
+
+
+def send_organization_inquiry(reference: str, fields: dict) -> str:
+    labels = {
+        "business_name": "Business", "business_type": "Business type",
+        "contact_name": "Contact person", "email": "Email", "phone": "Phone",
+        "location": "Location", "details": "Setup needs",
+    }
+    body = f"Cut Grill organization setup request\nReference: {reference}\n\n"
+    body += "\n".join(f"{label}: {fields[key] or 'Not provided'}" for key, label in labels.items())
+    body += "\n\nPlease contact the business to discuss pricing, customization, and onboarding."
+    return _send_email(ORGANIZATION_INQUIRY_TO_EMAIL, f"Cut Grill setup request {reference}", body)
 
 
 def send_signup_alert(username: str, full_name: str, email: str) -> None:

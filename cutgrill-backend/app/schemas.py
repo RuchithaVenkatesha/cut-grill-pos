@@ -1,5 +1,6 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.models import Role, OrderState, VoidRequestState, TicketStatus
 
@@ -11,26 +12,22 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class SignupRequest(BaseModel):
-    username: str = Field(min_length=3, max_length=80)
+class OrganizationInquiryRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    business_name: str = Field(min_length=1, max_length=160)
+    business_type: Literal["Restaurant", "Cafe / bakery", "Grocery store", "Retail store", "Other"]
+    contact_name: str = Field(min_length=1, max_length=120)
     email: EmailStr
-    full_name: str = Field(min_length=1, max_length=120)
-    password: str = Field(min_length=8, max_length=72)
+    phone: str = Field(default="", max_length=40)
+    location: str = Field(default="", max_length=160)
+    details: str = Field(default="", max_length=1000)
 
-    @field_validator("username", "full_name")
-    @classmethod
-    def nonblank(cls, value):
-        value = value.strip()
-        if not value:
-            raise ValueError("Must not be blank")
-        return value
 
-    @field_validator("password")
-    @classmethod
-    def bcrypt_length(cls, value):
-        if len(value.encode("utf-8")) > 72:
-            raise ValueError("Password must be at most 72 UTF-8 bytes")
-        return value
+class OrganizationInquiryResponse(BaseModel):
+    reference: str
+    notification_status: Literal["sent", "not_configured", "failed"]
+    contact_email: str
 
 
 class LoginResponse(BaseModel):

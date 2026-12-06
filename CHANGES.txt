@@ -1,3 +1,16 @@
+ORGANIZATION ONBOARDING AND STAFF LOGIN PREVIEW
+- Temporarily disable staff login controls and block form submission in the
+  preview. Show a clear availability note; setup inquiries and demos stay active.
+- Keep login for existing owner/staff teams and replace individual signup with
+  Set up your organization. Preserve /signup as a redirect to the new page.
+- Gather business name/type, contact person/email, optional phone/location,
+  and setup needs. Save a validated inquiry without creating an admin account.
+- Notify CodeVirt through configured SMTP and report delivery status honestly.
+  When email is unavailable, offer a prepared email and copyable request;
+  tell the owner to send it before expecting follow-up.
+- Retire the legacy public account-creation API with 410 Gone. Backend staff
+  authentication and public Restaurant/Store explorers remain available.
+
 VERSION 3 — DINING ROOM AND ONLINE PICKUP
 - Add a visual floor plan with eight starting tables, shapes, seating, live
   order statuses, and layout editing with add/remove/reorder actions.

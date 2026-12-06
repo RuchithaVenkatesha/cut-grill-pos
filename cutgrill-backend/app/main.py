@@ -12,7 +12,7 @@ from app.database import init_db, AsyncSessionLocal, engine
 from app.models import User, Role, Category, MenuItem, BrandConfig, MerchantConfig, TrialConfig
 from app.auth import hash_password, trial_expired, require_roles
 from app.notifications import send_trial_ended_email
-from app.routers import auth, menu, orders, kitchen, billing, storefront
+from app.routers import auth, menu, orders, kitchen, billing, storefront, organizations
 from app.static import SPAStaticFiles
 
 logging.basicConfig(level=logging.INFO)
@@ -93,7 +93,7 @@ app = FastAPI(title="CutGrill POS API", lifespan=lifespan,
 if CORS_ORIGINS:
     app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
                        allow_methods=["*"], allow_headers=["*"])
-for router in [auth.router, menu.router, orders.router, kitchen.router, storefront.router]:
+for router in [auth.router, menu.router, orders.router, kitchen.router, storefront.router, organizations.router]:
     app.include_router(router, prefix="/api")
 app.include_router(billing.router, prefix="/api", dependencies=[Depends(require_roles(Role.ADMIN))])
 

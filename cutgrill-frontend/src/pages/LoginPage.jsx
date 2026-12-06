@@ -4,6 +4,9 @@ import { useAuth } from "../lib/auth";
 import AuthLayout, { PricingContact } from "../components/AuthLayout";
 import "../components/ui.css";
 
+// Preview access stays through the public demos until staff onboarding is ready.
+const STAFF_LOGIN_ENABLED = false;
+
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -14,6 +17,7 @@ export default function LoginPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (!STAFF_LOGIN_ENABLED || loading) return;
     setError("");
     setLoading(true);
     try {
@@ -30,26 +34,31 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <form className="auth-form" onSubmit={handleSubmit}>
-        <h1 className="auth-title">Welcome back</h1>
-        <p className="auth-sub">Log in to your Cut Grill workspace.</p>
+        <p className="auth-eyebrow">FOR EXISTING TEAMS</p>
+        <h1 className="auth-title">Log in to your workspace</h1>
+        <p className="auth-sub">For owners and staff of a restaurant or store already using Cut Grill.</p>
 
         <div className="field">
           <label htmlFor="login-username">Username</label>
-          <input id="login-username" autoComplete="username" required value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Your username" />
+          <input id="login-username" autoComplete="username" required disabled={!STAFF_LOGIN_ENABLED} value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Your username" />
         </div>
         <div className="field">
           <label htmlFor="login-password">Password</label>
-          <input id="login-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input id="login-password" type="password" autoComplete="current-password" required disabled={!STAFF_LOGIN_ENABLED} value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
 
         {error && <p className="error-text" role="alert">{error}</p>}
 
-        <button className="btn auth-submit" type="submit" disabled={loading}>
+        <button className={"btn auth-submit" + (!STAFF_LOGIN_ENABLED ? " staff-login-disabled" : "")} type="submit" disabled={!STAFF_LOGIN_ENABLED || loading} aria-describedby={!STAFF_LOGIN_ENABLED ? "staff-login-notice" : undefined}>
           {loading ? "Logging in..." : "Log in"}
         </button>
+        {!STAFF_LOGIN_ENABLED && (
+          <p id="staff-login-notice" className="auth-login-notice">Staff login is temporarily unavailable. You can explore the application or request organization setup.</p>
+        )}
 
         <p className="auth-account-link">
-          New here? <Link to="/signup">Create an account</Link>
+          Bringing your business to Cut Grill?<br />
+          <Link to="/setup-organization">Set up your organization <span aria-hidden="true">↗</span></Link>
         </p>
         <PricingContact />
       </form>

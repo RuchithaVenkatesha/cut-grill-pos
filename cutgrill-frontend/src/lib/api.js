@@ -50,7 +50,7 @@ async function request(path, { method = "GET", body, auth = true } = {}) {
 }
 
 export const api = {
-  signup: (payload) => request("/auth/signup", { method: "POST", body: payload, auth: false }),
+  requestOrganizationSetup: (payload) => request("/organizations/inquiries", { method: "POST", body: payload, auth: false }),
   login: (payload) => request("/auth/login", { method: "POST", body: payload, auth: false }),
   trialStatus: () => request("/auth/trial-status"),
   subscribe: () => request("/auth/subscribe", { method: "POST" }),

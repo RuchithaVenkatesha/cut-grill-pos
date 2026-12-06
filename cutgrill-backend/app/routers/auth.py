@@ -1,47 +1,24 @@
-from datetime import timedelta
-
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import (
-    verify_password, hash_password, create_access_token,
-    get_current_user, trial_days_remaining, trial_expired, TRIAL_LENGTH_DAYS,
+    verify_password, create_access_token,
+    get_current_user, trial_days_remaining, trial_expired,
 )
 from app.database import get_db
-from app.models import User, Role
-from app.notifications import send_signup_alert, send_trial_welcome_email
-from app.schemas import LoginRequest, LoginResponse, SignupRequest, TrialInfoOut
+from app.models import User
+from app.schemas import LoginRequest, LoginResponse, TrialInfoOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-@router.post("/signup", response_model=LoginResponse)
-async def signup(payload: SignupRequest, background_tasks: BackgroundTasks, db: AsyncSession = Depends(get_db)):
-    existing = (await db.execute(select(User).where(User.username == payload.username))).scalar_one_or_none()
-    if existing:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Username already taken")
-
-    # Self-signup creates the business owner account (admin role) with a fresh
-    # 7-day trial clock starting now — this is a real user, not a seeded demo one.
-    user = User(
-        username=payload.username,
-        email=payload.email,
-        full_name=payload.full_name,
-        role=Role.ADMIN,
-        password_hash=hash_password(payload.password),
+@router.post("/signup", deprecated=True)
+async def signup():
+    raise HTTPException(
+        status_code=status.HTTP_410_GONE,
+        detail="Self-signup has been replaced. Request business setup at /setup-organization; existing staff can log in.",
     )
-    db.add(user)
-    await db.commit()
-    await db.refresh(user)
-
-    # Fire-and-forget: both run after the response is sent, never delay or break signup.
-    background_tasks.add_task(send_signup_alert, user.username, user.full_name, user.email)
-    trial_end = user.created_at + timedelta(days=TRIAL_LENGTH_DAYS)
-    background_tasks.add_task(send_trial_welcome_email, user.email, user.full_name, trial_end)
-
-    token = create_access_token({"sub": user.id, "role": user.role.value})
-    return LoginResponse(access_token=token, role=user.role, full_name=user.full_name, user_id=user.id)
 
 
 @router.post("/login", response_model=LoginResponse)

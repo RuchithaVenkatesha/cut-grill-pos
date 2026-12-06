@@ -56,6 +56,21 @@ class User(Base):
     trial_ended_email_sent: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
+class OrganizationInquiry(Base):
+    __tablename__ = "organization_inquiries"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True, default=gen_id)
+    business_name: Mapped[str] = mapped_column(String(160))
+    business_type: Mapped[str] = mapped_column(String(40))
+    contact_name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str] = mapped_column(String(254))
+    phone: Mapped[str] = mapped_column(String(40), default="")
+    location: Mapped[str] = mapped_column(String(160), default="")
+    details: Mapped[str] = mapped_column(Text, default="")
+    notification_status: Mapped[str] = mapped_column(String(24), default="pending")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
 class Category(Base):
     __tablename__ = "categories"
 

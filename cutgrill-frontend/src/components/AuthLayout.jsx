@@ -66,11 +66,11 @@ function ApplicationExplorer() {
   );
 }
 
-export default function AuthLayout({ children }) {
+export default function AuthLayout({ children, organization = false }) {
   return (
-    <main className="cut-grill-auth">
+    <main className={"cut-grill-auth" + (organization ? " organization-setup" : "")}>
       <div className="auth-layout">
-        <section className="auth-form-panel" aria-label="Your Cut Grill account">
+        <section className="auth-form-panel" aria-label={organization ? "Organization setup inquiry" : "Your Cut Grill workspace"}>
           <img className="auth-logo" src="/brand/cut-grill-cg.png" alt="CG — Cut Grill" width="176" height="176" />
           <p className="auth-product-credit">A product of <strong>CodeVirt</strong></p>
           {children}
