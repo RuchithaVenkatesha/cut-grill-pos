@@ -16,7 +16,9 @@ async def request_setup(payload: OrganizationInquiryRequest, db: AsyncSession = 
     fields = payload.model_dump(mode="json")
     inquiry = OrganizationInquiry(**fields)
     db.add(inquiry)
-    # Save first: a mail outage must not discard the request. No staff account is created.
+    # Acceptance into CodeVirt's request system is the customer-facing receipt.
+    # Email is a separate operator notification; a mail outage must not discard
+    # an accepted request or require the customer to submit it again.
     await db.commit()
     delivery = await asyncio.to_thread(send_organization_inquiry, inquiry.id, fields)
     inquiry.notification_status = delivery

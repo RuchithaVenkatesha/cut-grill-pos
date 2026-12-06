@@ -40,11 +40,11 @@ export default function LoginPage() {
 
         <div className="field">
           <label htmlFor="login-username">Username</label>
-          <input id="login-username" autoComplete="username" required disabled={!STAFF_LOGIN_ENABLED} value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Your username" />
+          <input id="login-username" autoComplete="username" required disabled={loading} value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Your username" />
         </div>
         <div className="field">
           <label htmlFor="login-password">Password</label>
-          <input id="login-password" type="password" autoComplete="current-password" required disabled={!STAFF_LOGIN_ENABLED} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input id="login-password" type="password" autoComplete="current-password" required disabled={loading} value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
 
         {error && <p className="error-text" role="alert">{error}</p>}
@@ -53,7 +53,7 @@ export default function LoginPage() {
           {loading ? "Logging in..." : "Log in"}
         </button>
         {!STAFF_LOGIN_ENABLED && (
-          <p id="staff-login-notice" className="auth-login-notice">Staff login is temporarily unavailable. You can explore the application or request organization setup.</p>
+          <p id="staff-login-notice" className="auth-login-notice">This feature will be available after your organization is set up.</p>
         )}
 
         <p className="auth-account-link">

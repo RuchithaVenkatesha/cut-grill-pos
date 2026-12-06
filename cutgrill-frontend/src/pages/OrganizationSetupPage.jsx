@@ -11,8 +11,6 @@ export default function OrganizationSetupPage() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
   const resultHeading = useRef(null);
   const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }));
 
@@ -28,33 +26,16 @@ export default function OrganizationSetupPage() {
     setLoading(true);
     try {
       const response = await api.requestOrganizationSetup(payload);
+      if (!response || typeof response.reference !== "string" || !response.reference) {
+        throw new Error("The request system did not return a receipt.");
+      }
       setForm(payload);
       setResult(response);
       requestAnimationFrame(() => resultHeading.current?.focus());
     } catch {
-      setError("We couldn't save your request. Your details are still here. Please try again or contact contact@codevirt.com.");
+      setError("We couldn't submit your request. Your details are still here. Please try again or contact contact@codevirt.com.");
     } finally {
       setLoading(false);
-    }
-  }
-
-  const emailBody = result ? [
-    "Hello CodeVirt,", "", "I'd like to set up Cut Grill for my business.",
-    `Reference: ${result.reference}`, `Business: ${form.business_name}`,
-    `Business type: ${form.business_type}`, `Contact person: ${form.contact_name}`,
-    `Email: ${form.email}`, `Phone: ${form.phone || "Not provided"}`,
-    `Location: ${form.location || "Not provided"}`, `Setup needs: ${form.details || "I'd like to discuss my options."}`,
-    "", "Please contact me about pricing, customization, and onboarding.",
-  ].join("\n") : "";
-  const emailLink = result ? `mailto:${result.contact_email}?subject=${encodeURIComponent("Cut Grill organization setup")}&body=${encodeURIComponent(emailBody)}` : "";
-
-  async function copyRequest() {
-    try {
-      await navigator.clipboard.writeText(`To: ${result.contact_email}\nSubject: Cut Grill organization setup\n\n${emailBody}`);
-      setCopied(true);
-      setCopyError(false);
-    } catch {
-      setCopyError(true);
     }
   }
 
@@ -64,23 +45,28 @@ export default function OrganizationSetupPage() {
         <section className="auth-form setup-result" aria-labelledby="setup-result-title">
           <p className="auth-eyebrow">YOUR BUSINESS. YOUR SETUP.</p>
           <h1 id="setup-result-title" className="auth-title" ref={resultHeading} tabIndex={-1}>
-            {result.notification_status === "sent" ? "Thank you for reaching out" : "Request saved. One more step."}
+            Request sent
           </h1>
-          {result.notification_status === "sent" ? (
-            <p className="auth-sub">Your request has been sent to CodeVirt. A team member will reach out at <strong>{form.email}</strong> to discuss your business and the next steps.</p>
-          ) : (
-            <>
-              <p className="auth-sub">Your details have been saved, but CodeVirt has not been notified because automatic email delivery is unavailable. Please send the prepared email so a team member can follow up.</p>
-              <a className="btn auth-submit setup-email" href={emailLink}>Open email to CodeVirt <span aria-hidden="true">↗</span></a>
-              <p className="setup-help">Your email app opens a draft. Send it to complete your request.</p>
-              <button className="setup-copy" type="button" onClick={copyRequest}>{copied ? "Request copied" : "Copy request instead"}</button>
-              <p className="setup-help" aria-live="polite">{copyError ? "Copy isn't available. Select the request below and paste it into an email." : copied ? `Paste the copied request into an email to ${result.contact_email} and send it.` : ""}</p>
-              <details className="setup-email-details"><summary>View email details</summary><pre>{`To: ${result.contact_email}\n\n${emailBody}`}</pre></details>
-            </>
-          )}
-          <div className="setup-summary">
-            <strong>{form.business_name}</strong><span>{form.business_type}{form.location ? ` · ${form.location}` : ""}</span>
-            <small>Request reference: {result.reference}</small>
+          <p className="auth-sub">Your request has been sent to CodeVirt to arrange a follow-up.</p>
+          <div className="setup-request-card">
+            <p className="setup-request-label">Request ID</p>
+            <code className="setup-request-id">{result.reference}</code>
+            <details className="setup-request-details">
+              <summary>View request</summary>
+              <dl>
+                {[
+                  ["Business name", form.business_name],
+                  ["Business type", form.business_type],
+                  ["Contact person", form.contact_name],
+                  ["Email", form.email],
+                  ["Phone", form.phone || "Not provided"],
+                  ["City / country", form.location || "Not provided"],
+                  ["Setup needs", form.details || "Not provided"],
+                ].map(([label, value]) => (
+                  <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+            </details>
           </div>
           <p className="setup-help">Workspace access will be arranged as part of your business onboarding.</p>
           <p className="auth-account-link"><Link to="/explore/restaurant">Explore Restaurant</Link> · <Link to="/explore/store">Explore Store</Link></p>
@@ -132,7 +118,7 @@ export default function OrganizationSetupPage() {
           </fieldset>
           <p className="setup-help">CodeVirt will use these details to contact you about your setup. This inquiry does not create a staff account.</p>
           {error && <p className="error-text" role="alert">{error}</p>}
-          <button className="btn auth-submit" type="submit" disabled={loading}>{loading ? "Saving your request…" : "Request organization setup"}</button>
+          <button className="btn auth-submit" type="submit" disabled={loading}>{loading ? "Sending your request…" : "Request organization setup"}</button>
           <p className="auth-account-link">Already part of a team? <Link to="/login">Log in</Link></p>
           <PricingContact />
         </form>

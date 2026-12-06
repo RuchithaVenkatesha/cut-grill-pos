@@ -132,7 +132,7 @@ export default function OrderScreen() {
       <Shell>
         <div className="card" style={{ maxWidth: 360 }}>
           <h2 style={{ marginBottom: 6 }}>Open a table</h2>
-          <p className="muted" style={{ marginTop: 0, fontSize: 14 }}>
+          <p className="muted" style={{ marginTop: 0, fontSize: "0.875rem" }}>
             Enter a table number or name to start an order.
           </p>
           <div className="field">
@@ -243,7 +243,7 @@ export default function OrderScreen() {
             )}
             {order.state === "voided" && <p className="muted">Voided.</p>}
             {order.void_request_state && order.void_request_state !== "none" && (
-              <p className="muted" style={{ fontSize: 13 }}>
+              <p className="muted" style={{ fontSize: "0.8125rem" }}>
                 Void status: {order.void_request_state.replace("_", " ")}
               </p>
             )}
@@ -282,7 +282,7 @@ function TrialLockCard({ message, onUnlock }) {
         Trial ended
       </span>
       <h2 style={{ margin: "6px 0 8px" }}>{message}</h2>
-      <p className="muted" style={{ fontSize: 14 }}>
+      <p className="muted" style={{ fontSize: "0.875rem" }}>
         Subscribe to restore full access to order taking, kitchen, and menu management.
       </p>
       {err && <p className="error-text">{err}</p>}

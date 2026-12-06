@@ -16,7 +16,7 @@
 .brand-mark {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 1.25rem;
   color: var(--stone-100);
 }
 
@@ -27,7 +27,7 @@
   border-radius: 20px;
   background: var(--ember-500);
   color: var(--char-900);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -47,7 +47,7 @@
   border-radius: 8px;
   color: var(--stone-200);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
@@ -64,7 +64,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .shell-body {
@@ -81,7 +81,7 @@
   color: var(--stone-100);
   padding: 6px 14px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .btn-ghost:hover {

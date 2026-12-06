@@ -1,18 +1,30 @@
+ORGANIZATION REQUEST RECEIPTS
+- Confirm successful server acceptance with Request sent, a server-generated
+  CG request ID, and expandable View request details.
+- Remove the email-draft button, copy action, and manual second submission step.
+- Keep operator email notification status separate from request acceptance.
+
+APPLICATION READABILITY
+- Increase application text by 12.5% through a shared root font scale and rem
+  sizes across login/setup, explorers, restaurant/store demos, staff orders,
+  inventory, kitchen, admin, storefront, and shared controls.
+- Preserve existing layout dimensions and browser font preferences.
+
 BROWSER BRANDING
 - Replace the starter Vite favicon with the compact Cut Grill CG monogram.
 - Include SVG, PNG, multi-size ICO, and Apple touch icons, versioned HTML links,
   and a script to regenerate the raster assets from the SVG source.
 
 ORGANIZATION ONBOARDING AND STAFF LOGIN PREVIEW
-- Temporarily disable staff login controls and block form submission in the
-  preview. Show a clear availability note; setup inquiries and demos stay active.
+- Keep username/password fields editable with login submission disabled in the
+  preview. Explain that access will be available after organization setup;
+  setup inquiries and demos stay active.
 - Keep login for existing owner/staff teams and replace individual signup with
   Set up your organization. Preserve /signup as a redirect to the new page.
 - Gather business name/type, contact person/email, optional phone/location,
   and setup needs. Save a validated inquiry without creating an admin account.
-- Notify CodeVirt through configured SMTP and report delivery status honestly.
-  When email is unavailable, offer a prepared email and copyable request;
-  tell the owner to send it before expecting follow-up.
+- Notify CodeVirt operators through configured SMTP and keep email status
+  separate from the customer receipt for a successfully accepted request.
 - Retire the legacy public account-creation API with 410 Gone. Backend staff
   authentication and public Restaurant/Store explorers remain available.
 

@@ -3,7 +3,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .admin-table {
@@ -17,7 +17,7 @@
 
 .admin-table th {
   text-align: left;
-  font-size: 12px;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--char-700);
@@ -28,7 +28,7 @@
 .admin-table td {
   padding: 10px 14px;
   border-bottom: 1px solid var(--stone-200);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .table-input {
@@ -40,7 +40,7 @@
 
 .btn-sm {
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .row-inactive {

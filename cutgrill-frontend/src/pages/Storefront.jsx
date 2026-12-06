@@ -56,7 +56,7 @@ export default function Storefront() {
         <div className="card confirm-card">
           <h1>Order placed</h1>
           <p className="muted">Thanks, {name} — your order is on its way to the kitchen.</p>
-          <p style={{ fontWeight: 600, fontSize: 18 }}>Total: ${confirmed.total.toFixed(2)}</p>
+          <p style={{ fontWeight: 600, fontSize: "1.125rem" }}>Total: ${confirmed.total.toFixed(2)}</p>
           <button className="btn btn-primary" onClick={() => setConfirmed(null)}>
             Place another order
           </button>

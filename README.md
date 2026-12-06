@@ -67,7 +67,7 @@ python run.py
 
 Open http://127.0.0.1:7860. The single process serves these routes:
 
-- `/login`: existing owner/staff login screen; controls temporarily disabled in the preview
+- `/login`: existing owner/staff login screen; editable fields with submission disabled in the preview
 - `/setup-organization`: organization setup inquiry; `/signup` redirects here
 - `/explore/restaurant`: restaurant features and an optional bar preview
 - `/explore/store`: grocery store features
@@ -148,8 +148,10 @@ With the default `SEED_DEMO_DATA=true`, all four demo accounts use `counter123`:
 
 New businesses request onboarding through **Set up your organization**. This
 saves their business/contact details without creating a staff account, issuing
-credentials, or starting a trial. Staff login controls are temporarily disabled
-in the preview, with public demos and setup inquiries available. This is a UI
+credentials, or starting a trial. Staff login fields are editable; the Log in
+button and submission are disabled in the preview, with a notice that the
+feature will be available after organization setup. Public demos and setup
+inquiries remain available. This is a UI
 preview setting (`STAFF_LOGIN_ENABLED` in `LoginPage.jsx`), not an API access
 restriction: backend authentication and existing sessions are unchanged.
 The legacy `POST /api/auth/signup` now returns `410 Gone`.
@@ -162,16 +164,20 @@ workspaces or implement a multi-tenant SaaS product.
 
 The public `POST /api/organizations/inquiries` endpoint validates and saves
 business name/type, contact name/email, and optional phone/location/setup needs.
-There is no public endpoint for reading saved contact details. Configure SMTP
-to notify CodeVirt; the response reports whether the mail server accepted the
-notification, delivery was unavailable, or delivery failed. A sent notification
-shows the follow-up confirmation. Otherwise the UI provides a prepared email
-to `contact@codevirt.com`, copyable request details, and an explicit reminder
-that the user must send the draft. Opening the draft does not send it.
+There is no public endpoint for reading saved contact details. After successful
+server acceptance, the response returns `status: received` and the persisted
+request ID. New IDs use the `CG-` prefix plus 16 uppercase random hex characters;
+existing UUID references remain valid. The customer sees **Request sent**, a
+request ID, and an expandable **View request** receipt with their submitted
+details. There is no second email step or copy action. The receipt stays in the
+current page session and is not a public tracking link.
 
-Local SMTP is unconfigured. Requests save locally, but CodeVirt is not notified
-until the user sends the prepared email. Pending/failed requests remain in the
-database with their notification status; there is no automatic retry worker.
+“Request sent” acknowledges submission to the application's request system,
+not email delivery or human review. SMTP separately notifies CodeVirt operators;
+`notification_status` continues to report accepted/unavailable/failed email.
+Local SMTP is unconfigured, so email alerts are not sent. Operators must monitor
+the saved request records, or configure SMTP for alerts. Pending/failed email
+notifications remain recorded; there is no automatic notification retry worker.
 
 ## Runtime configuration
 
@@ -191,8 +197,8 @@ Set variables/secrets in the Hugging Face Space Settings as needed:
 
 Keep passwords, signing secrets, and database URLs in Space Secrets rather than
 in the repository. SMTP delivery depends on credentials and hosting-provider
-network access. Inquiries remain saved when SMTP is unavailable; the UI asks the
-user to send the email fallback instead of claiming CodeVirt was notified.
+network access. Inquiries remain saved when SMTP is unavailable; successful
+submission produces a receipt without requiring customers to email again.
 
 ### Data persistence
 
@@ -203,6 +209,14 @@ persistent. Configure a durable database through `DATABASE_URL` for retained dat
 For PostgreSQL, supply a SQLAlchemy asyncpg URL and the TLS options required by
 your database provider. External PostgreSQL connectivity is not part of the local
 SQLite verification.
+
+## Interface typography
+
+The application uses a shared 112.5% root font scale (18px with the usual
+browser default), increasing text by 12.5% across public and staff screens.
+Component sizes use rem units so headings, labels, controls, prices, and helper
+text follow the same scale and respect browser font preferences. Change the
+root scale in `cutgrill-frontend/src/index.css` to adjust it consistently.
 
 ## Browser-tab branding
 

@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap");
 
 :root {
+  /* Shared type scale: 18px at the default browser setting, 12.5% larger. */
+  font-size: 112.5%;
   --char-900: #1c1815;
   --char-800: #262019;
   --char-700: #362d24;
@@ -36,6 +38,7 @@ body,
 body {
   margin: 0;
   font-family: var(--font-body);
+  font-size: 1rem;
   background: var(--stone-100);
   color: var(--char-900);
   -webkit-font-smoothing: antialiased;
@@ -51,12 +54,15 @@ h3 {
 
 button {
   font-family: var(--font-body);
+  font-size: inherit;
   cursor: pointer;
 }
 
 input,
-select {
+select,
+textarea {
   font-family: var(--font-body);
+  font-size: inherit;
 }
 
 a {

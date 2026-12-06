@@ -3,6 +3,7 @@ import asyncio
 from datetime import datetime, timedelta
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import sqlite3
@@ -88,6 +89,10 @@ def run():
                             "contact_name": "Smoke Owner", "email": "smoke@example.com",
                             "phone": "+1 555 0100", "location": "Denver, USA", "details": "Inventory and checkout"}
             inquiry = call("POST", "/api/organizations/inquiries", inquiry_data, expected=201)
+            check("Request receipt has a server-generated ID", inquiry["status"] == "received"
+                  and re.fullmatch(r"CG-[A-F0-9]{16}", inquiry["reference"]))
+            next_inquiry = call("POST", "/api/organizations/inquiries", inquiry_data, expected=201)
+            check("Request IDs identify distinct saved requests", next_inquiry["reference"] != inquiry["reference"])
             check("Inquiry saved without claiming email delivery", inquiry["notification_status"] == "not_configured"
                   and inquiry["contact_email"] == "contact@codevirt.com" and "access_token" not in inquiry)
             with sqlite3.connect(Path(tmp) / "data/cutgrill.db") as db:

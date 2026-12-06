@@ -26,6 +26,7 @@ class OrganizationInquiryRequest(BaseModel):
 
 class OrganizationInquiryResponse(BaseModel):
     reference: str
+    status: Literal["received"] = "received"
     notification_status: Literal["sent", "not_configured", "failed"]
     contact_email: str
 

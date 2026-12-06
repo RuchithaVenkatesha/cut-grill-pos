@@ -12,6 +12,10 @@ def gen_id() -> str:
     return str(uuid.uuid4())
 
 
+def gen_inquiry_id() -> str:
+    return f"CG-{uuid.uuid4().hex[:16].upper()}"
+
+
 class Role(str, enum.Enum):
     SERVER = "server"
     MANAGER = "manager"
@@ -59,7 +63,7 @@ class User(Base):
 class OrganizationInquiry(Base):
     __tablename__ = "organization_inquiries"
 
-    id: Mapped[str] = mapped_column(String, primary_key=True, default=gen_id)
+    id: Mapped[str] = mapped_column(String, primary_key=True, default=gen_inquiry_id)
     business_name: Mapped[str] = mapped_column(String(160))
     business_type: Mapped[str] = mapped_column(String(40))
     contact_name: Mapped[str] = mapped_column(String(120))

@@ -37,7 +37,7 @@
 .ticket-qty {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--ember-600);
 }
 
@@ -47,7 +47,7 @@
 
 .ticket-notes {
   margin: 0 0 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--char-700);
   font-style: italic;
 }
