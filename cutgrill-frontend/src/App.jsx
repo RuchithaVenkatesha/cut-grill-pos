@@ -1,0 +1,60 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./lib/auth";
+import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
+import OrderScreen from "./pages/OrderScreen";
+import KitchenDisplay from "./pages/KitchenDisplay";
+import AdminDashboard from "./pages/AdminDashboard";
+import Storefront from "./pages/Storefront";
+
+function Protected({ children, roles }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  if (roles && !roles.includes(user.role)) return <Navigate to="/order" replace />;
+  return children;
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/shop" element={<Storefront />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route
+        path="/order"
+        element={
+          <Protected>
+            <OrderScreen />
+          </Protected>
+        }
+      />
+      <Route
+        path="/kitchen"
+        element={
+          <Protected>
+            <KitchenDisplay />
+          </Protected>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <Protected roles={["admin", "manager"]}>
+            <AdminDashboard />
+          </Protected>
+        }
+      />
+      <Route path="*" element={<Navigate to="/order" replace />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}

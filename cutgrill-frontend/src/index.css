@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --char-900: #1c1815;
+  --char-800: #262019;
+  --char-700: #362d24;
+  --stone-200: #e9e3d8;
+  --stone-100: #f5f1e9;
+  --paper: #faf8f3;
+  --ember-500: #e2572b;
+  --ember-600: #c8451d;
+  --ember-100: #fbe4d8;
+  --olive-600: #4c6b3d;
+  --olive-100: #e2ead9;
+  --amber-600: #b3781c;
+  --amber-100: #f6e5c4;
+  --red-600: #a3312d;
+  --red-100: #f5dcda;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Work Sans", sans-serif;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--stone-100);
+  color: var(--char-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--ember-100);
+}

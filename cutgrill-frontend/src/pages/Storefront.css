@@ -1,0 +1,86 @@
+.storefront-page {
+  min-height: 100%;
+  background: var(--stone-100);
+}
+
+.storefront-hero {
+  background: var(--char-900);
+  color: var(--stone-100);
+  padding: 48px 28px 40px;
+  text-align: center;
+}
+
+.storefront-hero h1 {
+  font-size: 40px;
+  color: var(--ember-500);
+}
+
+.storefront-hero p {
+  margin: 8px 0 0;
+  color: var(--stone-200);
+}
+
+.storefront-layout {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  align-items: start;
+}
+
+.storefront-cat {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.storefront-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.storefront-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sf-item-name {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.cart-side {
+  position: sticky;
+  top: 24px;
+}
+
+.sf-cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 6px 0;
+}
+
+.sf-qty-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.confirm-card {
+  max-width: 420px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .storefront-layout {
+    grid-template-columns: 1fr;
+  }
+  .cart-side {
+    position: static;
+  }
+}

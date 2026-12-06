@@ -1,0 +1,32 @@
+VERIFICATION OF THE HUGGING FACE PACKAGE
+Date: December 6, 2026
+
+Verified against freshly installed Python and npm dependencies:
+- npm ci completed successfully using the included lockfile.
+- Vite production build completed successfully.
+- 32 local HTTP/WebSocket regression checks passed via tests/smoke.py.
+- Staff API and WebSocket authentication; signup/login and duplicate handling.
+- All SPA paths; missing API/assets return 404 rather than an HTML page.
+- Order totals, kitchen delivery, stock timing, shortage rollback, repeated settlement.
+- Menu removal/restoration; manager/admin void permissions; recent-order access.
+- Trial expiry, simulated subscription unlock, session continuity, and idempotent seeding.
+- Frontend lint completed with zero errors and three non-blocking React development warnings.
+
+Verified in a browser against the combined local server:
+- Demo administrator login reaches the order screen.
+- A table order adds an item and sends it to an already-open live kitchen tab.
+- Kitchen status advancement and settlement work.
+- Reloading the order page shows the existing settled order in Recent orders.
+- Admin pricing updates are reflected in the public storefront.
+- Public checkout shows a confirmation and creates a second live kitchen ticket.
+
+The root README contains sdk: docker and app_port: 7860. Dockerfile builds the
+frontend, installs the backend, switches to UID 1000, and runs the one-port app.
+Docker is not installed on this computer, so the Docker image itself and the
+private Hugging Face Space build were not executed here. Uploading/committing
+this package's contents to the Space will trigger that build.
+
+Email transmission was disabled during verification. SMTP delivery, external
+PostgreSQL connectivity, and real payments were not tested. Payments and
+subscription activation remain demonstrations. Default Hugging Face local disk
+is ephemeral; use a durable database when accounts/orders must be retained.

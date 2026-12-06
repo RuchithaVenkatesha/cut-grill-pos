@@ -1,0 +1,16 @@
+CHANGES FOR HUGGING FACE
+- Added root README YAML metadata, Dockerfile, .dockerignore, and run.py.
+- Serve React, /api routes, and WebSockets together on port 7860.
+- Replaced the browser localhost API default with same-origin /api and automatic wss.
+- Added writable data-directory configuration and configurable database/signing secret.
+- Included and pinned the backend dependencies used in fresh-install verification.
+- Added optional PostgreSQL driver support through DATABASE_URL.
+- Use startup/shutdown lifespan handling and independently idempotent seed records.
+- Added validation for signup, price, stock, quantities, and category references.
+- Require authentication for staff orders/kitchen APIs and kitchen/floor WebSockets.
+- Reconnect live displays and refresh authoritative data after reconnects.
+- Send public orders to the kitchen immediately and broadcast ticket updates.
+- Resume recent/online orders and handle manager/admin void approvals in the UI.
+- Validate total order quantities and roll back settlement when stock is insufficient.
+- Show load/action errors rather than silently hiding failed requests.
+- Added an isolated regression script and replaced obsolete local-run documentation.

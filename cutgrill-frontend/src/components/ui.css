@@ -1,0 +1,145 @@
+.card {
+  background: var(--paper);
+  border: 1px solid var(--stone-200);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--char-700);
+}
+
+.field input,
+.field select {
+  padding: 10px 12px;
+  border: 1px solid var(--stone-200);
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--ember-500);
+  outline-offset: 1px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--ember-500);
+  color: var(--char-900);
+}
+
+.btn-primary:hover {
+  background: var(--ember-600);
+}
+
+.btn-primary:disabled {
+  background: var(--stone-200);
+  color: var(--char-700);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--char-900);
+  color: var(--stone-100);
+}
+
+.btn-secondary:hover {
+  background: var(--char-800);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--char-700);
+  color: var(--char-900);
+}
+
+.btn-outline:hover {
+  border-color: var(--ember-500);
+}
+
+.btn-danger {
+  background: var(--red-600);
+  color: #fff;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pill-olive {
+  background: var(--olive-100);
+  color: var(--olive-600);
+}
+
+.pill-amber {
+  background: var(--amber-100);
+  color: var(--amber-600);
+}
+
+.pill-red {
+  background: var(--red-100);
+  color: var(--red-600);
+}
+
+.pill-ember {
+  background: var(--ember-100);
+  color: var(--ember-600);
+}
+
+.error-text {
+  color: var(--red-600);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.muted {
+  color: var(--char-700);
+  opacity: 0.75;
+}
+
+.auth-screen {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--char-900);
+}
+
+.auth-card {
+  width: 380px;
+  padding: 32px;
+}
+
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.auth-sub {
+  margin: 0 0 22px;
+  color: var(--char-700);
+  font-size: 14px;
+}
