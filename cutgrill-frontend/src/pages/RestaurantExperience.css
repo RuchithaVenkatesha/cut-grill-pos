@@ -1,0 +1,213 @@
+.catalog-search, .inventory-toolbar label, .inventory-edit-form label, .pickup-details-form label,
+.room-layout-editor label, .bar-setup-fields label { display: flex; flex-direction: column; gap: 7px; color: var(--demo-muted); font-size: 11px; }
+.catalog-search input, .inventory-toolbar input, .inventory-toolbar select, .inventory-edit-form input,
+.inventory-edit-form select, .pickup-details-form input, .pickup-details-form select,
+.room-layout-editor input, .room-layout-editor select, .bar-setup-fields input { width: 100%; min-width: 0; min-height: 42px; border: 1px solid var(--demo-line); border-radius: 8px; padding: 10px 12px; background: var(--demo-surface); color: var(--demo-ink); font-size: 12px; }
+.catalog-category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+.catalog-category-tabs button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--demo-line); background: var(--demo-surface); color: var(--demo-muted); border-radius: 20px; padding: 8px 12px; font-size: 11px; white-space: nowrap; }
+.catalog-category-tabs button span { font-size: 9px; opacity: 0.8; }
+.catalog-category-tabs button[aria-pressed="true"] { background: var(--demo-ink); color: var(--demo-surface); border-color: var(--demo-ink); }
+.catalog-category-section + .catalog-category-section { margin-top: 30px; }
+.catalog-category-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.catalog-category-heading h3 { font-size: 16px; }
+.catalog-category-heading > span { font-size: 10px; color: var(--demo-muted); }
+.compact-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.compact-menu-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-width: 0; border: 1px solid var(--demo-line); border-radius: 10px; padding: 12px; background: var(--demo-surface); }
+.compact-menu-item .compact-dish-photo { width: 64px; height: 64px; border-radius: 8px; }
+.compact-dish-info { min-width: 0; }
+.compact-dish-info h4 { font-size: 12px; font-weight: 600; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+.compact-dish-info p { font-size: 12px; font-weight: 500; margin: 7px 0 4px; }
+.compact-dish-info small { display: block; font-size: 9px; line-height: 1.5; color: var(--demo-muted); }
+.compact-add-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--demo-ink); border: 1px solid var(--demo-line); border-radius: 7px; background: var(--demo-soft); padding: 8px 10px; min-width: 42px; min-height: 44px; }
+.compact-add-item > span:first-child { font-size: 18px; line-height: 1; }
+.compact-add-item > span:last-child { font-size: 9px; }
+.compact-add-item:hover { border-color: var(--demo-orange); background: var(--demo-accent-soft); }
+.catalog-no-results { padding: 42px 18px; text-align: center; color: var(--demo-muted); }
+.catalog-no-results h3 { font-size: 16px; color: var(--demo-ink); }
+.catalog-no-results p { font-size: 12px; line-height: 1.8; }
+.demo-cart { position: sticky; top: 20px; scroll-margin-top: 20px; outline: none; }
+.table-order-context { border-bottom: 1px solid var(--demo-line); padding-bottom: 22px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.table-order-context > .demo-text-button { flex-basis: 100%; text-align: left; }
+.table-order-context > div { flex: 1; min-width: 190px; }
+.table-order-context > div > span { font-size: 9px; letter-spacing: 1px; color: var(--demo-muted); }
+.table-order-context h2 { font-size: 24px; margin-top: 8px; }
+.table-order-context p { color: var(--demo-muted); font-size: 11px; line-height: 1.8; margin: 8px 0 0; }
+.mobile-order-shortcut { display: none; }
+.business-settings { margin-bottom: 20px; }
+
+.dining-room-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.dining-room-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.room-eyebrow { font-size: 9px; letter-spacing: 1.3px; color: var(--demo-muted); font-weight: 600; margin: 0 0 10px; }
+.dining-room-heading h2 { font-size: 24px; }
+.dining-room-heading p:not(.room-eyebrow) { font-size: 12px; line-height: 1.8; color: var(--demo-muted); max-width: 430px; margin: 10px 0 0; }
+.room-stats { display: flex; flex-wrap: wrap; gap: 16px; padding: 22px 0; margin-top: 8px; border-bottom: 1px solid var(--demo-line); }
+.room-stats > span { font-size: 11px; color: var(--demo-muted); }
+.room-stats strong { font-size: 16px; color: var(--demo-ink); font-weight: 600; margin-right: 3px; }
+.room-status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.room-status-legend > span { display: inline-flex; align-items: center; gap: 6px; font-size: 9px; color: var(--demo-muted); }
+.room-status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.room-status-dot.status-available { background: #6e9474; }
+.room-status-dot.status-ordering { background: #d2913f; }
+.room-status-dot.status-kitchen { background: #6b91b7; }
+.room-status-dot.status-ready { background: #a378bc; }
+.room-floorplan { padding: 32px 16px 12px; border: 2px solid var(--demo-line); border-radius: 14px; position: relative; background-color: var(--demo-soft); background-image: repeating-linear-gradient(90deg, transparent 0, transparent 69px, var(--demo-line) 70px, transparent 71px); }
+.room-windows { position: absolute; top: -3px; left: 20px; right: 130px; display: flex; gap: 16px; }
+.room-windows span { height: 5px; flex: 1; max-width: 80px; background: #a4c4d1; border-radius: 3px; }
+.room-kitchen-label { position: absolute; right: 18px; top: 10px; font-size: 8px; letter-spacing: 0.7px; color: var(--demo-muted); text-transform: uppercase; }
+.room-tables { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px; padding: 18px 0; }
+.floor-table { --table-status: #6e9474; position: relative; min-height: 144px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--demo-ink); padding: 10px 6px 28px; }
+.floor-table.table-ordering { --table-status: #d2913f; }
+.floor-table.table-kitchen { --table-status: #6b91b7; }
+.floor-table.table-ready { --table-status: #a378bc; }
+.floor-table:hover { border-color: var(--demo-line); background: var(--demo-surface); }
+.floor-table.is-selected { border-color: var(--demo-orange); background: var(--demo-surface); }
+.table-surface { z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 70px; height: 70px; border-radius: 12px; background: var(--demo-surface); border: 2px solid var(--table-status); box-shadow: 0 3px 0 #0000000c; }
+.table-surface strong { font-size: 11px; line-height: 1.3; padding: 0 3px; overflow-wrap: anywhere; }
+.table-surface small { font-size: 8px; color: var(--demo-muted); }
+.shape-round .table-surface { border-radius: 50%; }
+.shape-rectangle .table-surface { width: 88px; height: 66px; border-radius: 10px; }
+.table-chairs { position: absolute; left: 50%; top: calc(50% - 9px); width: 0; height: 0; }
+.table-chairs i { position: absolute; left: 0; top: 0; width: 19px; height: 10px; border: 1px solid var(--demo-line); background: var(--demo-surface); border-radius: 3px; transform: translate(-50%, -50%) rotate(calc(var(--chair-index) * 360deg / var(--chair-count))) translateY(-50px) rotate(calc(var(--chair-index) * -360deg / var(--chair-count))); }
+.floor-table-status { position: absolute; bottom: 6px; left: 0; right: 0; font-size: 8px; color: var(--demo-muted); }
+.room-entrance { display: block; width: 120px; text-align: center; border-top: 2px solid var(--demo-orange); margin: 8px auto -14px; padding: 9px 6px 0; font-size: 9px; color: var(--demo-muted); background: var(--demo-page); }
+.room-bar-counter { border: 1px solid var(--demo-line); border-radius: 8px; background: var(--demo-surface); padding: 12px 16px; margin: 12px 4px 24px; text-align: center; }
+.room-bar-counter > span { font-size: 11px; font-weight: 600; }
+.room-bar-counter > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.room-bar-counter i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--demo-line); background: var(--demo-soft); }
+.room-layout-editor { padding-top: 24px; }
+.room-selected-editor, .room-add-table { border: 1px solid var(--demo-line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.room-layout-editor h3 { font-size: 14px; margin: 0 0 16px; }
+.room-selected-editor form, .room-add-table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; }
+.room-add-table h3 { grid-column: 1 / -1; margin: 0; }
+.room-table-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 16px; }
+.room-service-panel h2 { font-size: 18px; }
+.room-service-panel > p { font-size: 11px; color: var(--demo-muted); line-height: 1.9; margin: 12px 0 22px; }
+.room-service-panel > button + button { margin-top: 10px; }
+.room-service-panel > button { font-size: 11px; padding-left: 10px; padding-right: 10px; }
+.room-pickup-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--demo-line); }
+.room-pickup-heading h3 { font-size: 14px; }
+.room-pickup-heading > span { font-size: 10px; background: var(--demo-soft); padding: 4px 7px; border-radius: 5px; }
+.room-empty-pickups { border: 1px dashed var(--demo-line); border-radius: 8px; padding: 20px 14px; margin-top: 18px; }
+.room-empty-pickups strong { font-size: 12px; }
+.room-empty-pickups p { font-size: 11px; color: var(--demo-muted); line-height: 1.8; margin: 8px 0 0; }
+.room-pickup-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.room-pickup-list button { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; background: var(--demo-soft); border: 1px solid var(--demo-line); border-radius: 9px; padding: 14px; text-align: left; color: var(--demo-ink); }
+.room-pickup-list strong { font-size: 12px; }
+.room-pickup-list span, .room-pickup-list small { font-size: 10px; line-height: 1.7; color: var(--demo-muted); }
+.service-receipt-banner { padding: 16px 20px; background: var(--demo-accent-soft); border: 1px solid var(--demo-line); border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+.service-receipt-banner span { font-size: 11px; color: var(--demo-muted); }
+
+.bar-setup { border: 1px solid var(--demo-line); background: var(--demo-surface); border-radius: 11px; margin-bottom: 14px; padding: 16px 20px; }
+.bar-setup > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; cursor: pointer; }
+.bar-setup > summary::-webkit-details-marker { display: none; }
+.bar-setup summary strong { display: block; font-size: 13px; }
+.bar-setup summary small { display: block; margin-top: 5px; color: var(--demo-muted); font-size: 10px; line-height: 1.6; }
+.bar-setup-badge { color: var(--demo-muted); background: var(--demo-soft); border-radius: 20px; padding: 6px 10px; font-size: 9px; white-space: nowrap; }
+.bar-setup-badge.is-enabled { color: var(--demo-ink); background: var(--demo-accent-soft); }
+.bar-setup form { border-top: 1px solid var(--demo-line); padding-top: 18px; margin-top: 18px; }
+.bar-enable-switch { display: flex; gap: 10px; align-items: center; font-size: 12px; cursor: pointer; }
+.bar-enable-switch input { width: 18px; height: 18px; accent-color: var(--demo-orange); }
+.bar-enable-switch strong, .bar-enable-switch small { display: block; }
+.bar-enable-switch small { font-size: 10px; color: var(--demo-muted); margin-top: 5px; line-height: 1.7; }
+.bar-setup-fields { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(80px, 0.5fr) auto; align-items: end; gap: 14px; margin: 20px 0 12px; }
+.business-settings { padding-top: 12px; padding-bottom: 12px; }
+.business-settings summary { color: var(--demo-muted); font-size: 11px; }
+
+.online-menu-welcome { background: var(--demo-accent-soft); border-radius: 14px; padding: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-bottom: 24px; }
+.online-menu-welcome h2 { font-size: 27px; letter-spacing: -0.6px; line-height: 1.3; }
+.online-menu-welcome p:not(.room-eyebrow) { color: var(--demo-muted); font-size: 12px; line-height: 1.8; margin: 12px 0 0; }
+.pickup-service-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--demo-line); border-radius: 20px; font-size: 10px; background: var(--demo-surface); white-space: nowrap; }
+.pickup-service-pill i { height: 6px; width: 6px; border-radius: 50%; background: #6e9474; }
+.pickup-empty { color: var(--demo-muted); padding: 24px 0; }
+.pickup-empty strong { font-size: 12px; }
+.pickup-empty p { font-size: 11px; line-height: 1.8; }
+.pickup-details-form { border-top: 1px solid var(--demo-line); padding-top: 20px; display: grid; gap: 16px; }
+.pickup-details-form h3 { font-size: 15px; }
+.pickup-details-form label small { font-size: 9px; }
+.pickup-payment-note, .pickup-sample-note { color: var(--demo-muted); font-size: 10px; line-height: 1.8; margin: 0; }
+.pickup-sample-note { margin-top: 16px; }
+.pickup-confirmation { max-width: 540px; margin: 32px auto; text-align: center; padding: 32px; }
+.pickup-confirmation-icon { display: flex; justify-content: center; align-items: center; border-radius: 50%; width: 48px; height: 48px; color: var(--demo-ink); background: var(--demo-accent-soft); font-size: 24px; margin: 0 auto 22px; }
+.pickup-confirmation h2 { font-size: 28px; }
+.pickup-confirmation h2:focus { outline: none; }
+.pickup-confirmation > p:not(.room-eyebrow) { font-size: 12px; color: var(--demo-muted); line-height: 1.8; }
+.pickup-reference { display: inline-block; border: 1px dashed var(--demo-line); border-radius: 8px; padding: 10px 18px; font-size: 20px; margin: 10px 0 20px; }
+.pickup-confirmation-details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 20px 0; border-block: 1px solid var(--demo-line); }
+.pickup-confirmation-details span { font-size: 10px; color: var(--demo-muted); }
+.pickup-confirmation-details strong { display: block; color: var(--demo-ink); font-size: 12px; margin-top: 7px; line-height: 1.7; }
+.pickup-confirmation ul { list-style: none; padding: 0; margin: 22px 0 0; }
+.pickup-confirmation li { display: flex; justify-content: space-between; gap: 14px; text-align: left; font-size: 12px; line-height: 1.8; margin-bottom: 10px; }
+.pickup-confirmation .demo-total { border-top: 1px solid var(--demo-line); padding-bottom: 22px; }
+.kitchen-pickup-customer { padding: 10px; background: var(--demo-accent-soft); border-radius: 7px; font-size: 11px; }
+.kitchen-pickup-customer strong, .kitchen-pickup-customer span { display: block; }
+.kitchen-pickup-customer span { color: var(--demo-muted); font-size: 10px; margin-top: 6px; line-height: 1.7; }
+.pickup-collection-summary > p { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.pickup-collection-summary > p span { color: var(--demo-muted); font-size: 11px; }
+.pickup-collection-summary ul { list-style: none; padding: 0; margin: 24px 0; }
+.pickup-collection-summary li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--demo-line); font-size: 12px; }
+.pickup-collection-summary .catalog-photo { width: 48px; height: 48px; }
+
+.inventory-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 0.45fr) auto; align-items: end; gap: 16px; padding-bottom: 24px; }
+.inventory-toolbar > span { color: var(--demo-muted); font-size: 10px; padding-bottom: 13px; white-space: nowrap; }
+.inventory-compact-row { border-top: 1px solid var(--demo-line); }
+.inventory-item-summary { display: grid; grid-template-columns: 48px minmax(150px, 1fr) minmax(65px, 0.25fr) minmax(70px, 0.25fr) auto; gap: 16px; align-items: center; padding: 16px 0; }
+.inventory-item-summary .inventory-list-photo { width: 48px; height: 48px; border-radius: 7px; }
+.inventory-item-summary h3 { font-size: 13px; line-height: 1.5; }
+.inventory-item-summary p { font-size: 10px; color: var(--demo-muted); margin: 5px 0 0; }
+.inventory-item-summary > strong { font-size: 12px; }
+.inventory-stock { font-size: 10px; color: var(--demo-muted); }
+.inventory-row-actions { display: flex; align-items: center; gap: 14px; }
+.inventory-edit-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; background: var(--demo-soft); padding: 22px; border: 1px solid var(--demo-line); border-radius: 10px; margin: 4px 0 20px; }
+.inventory-edit-form h3 { grid-column: 1 / -1; font-size: 15px; }
+.inventory-edit-actions { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; }
+.inventory-new-item { margin-bottom: 28px; }
+.inventory-edit-form .inventory-bar-check { flex-direction: row; align-items: center; align-self: center; gap: 9px; }
+.inventory-bar-check input { width: 17px; height: 17px; min-height: auto; accent-color: var(--demo-orange); }
+
+@media (max-width: 1100px) {
+  .dining-room-layout { grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; }
+  .room-tables { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; }
+  .compact-menu-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .dining-room-layout { grid-template-columns: 1fr; }
+  .room-tables { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .room-service-panel { margin-top: 0; }
+  .dining-room-heading h2 { font-size: 22px; }
+  .room-layout-editor form, .bar-setup-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .room-selected-editor form > button, .bar-setup-fields button { grid-column: 1 / -1; }
+  .online-menu-welcome { padding: 24px; }
+  .online-menu-welcome h2 { font-size: 24px; }
+  .demo-cart { position: static; }
+  .demo-page:has(.mobile-order-shortcut) { padding-bottom: 78px; }
+  .mobile-order-shortcut { position: fixed; z-index: 20; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 0; border-radius: 10px; padding: 16px 18px; color: var(--demo-accent-text); background: var(--demo-orange); box-shadow: 0 6px 25px #00000024; font-size: 12px; }
+  .inventory-item-summary { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; }
+  .inventory-item-summary > strong { text-align: right; }
+  .inventory-stock { grid-column: 2; }
+  .inventory-row-actions { grid-column: 3; grid-row: 2; gap: 10px; }
+  .inventory-toolbar { grid-template-columns: minmax(0, 1fr) minmax(110px, 0.65fr); gap: 12px; }
+  .inventory-toolbar > span { grid-column: 1 / -1; padding: 0; }
+  .inventory-edit-form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }
+}
+@media (max-width: 480px) {
+  .compact-menu-item { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; padding: 10px; }
+  .compact-menu-item .compact-dish-photo { width: 56px; height: 56px; }
+  .catalog-category-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .catalog-category-tabs button { padding: 8px 11px; }
+  .room-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .room-floorplan { padding-left: 10px; padding-right: 10px; }
+  .room-stats { gap: 12px; }
+  .room-stats > span { font-size: 10px; }
+  .room-stats strong { font-size: 14px; }
+  .dining-room-heading { flex-wrap: wrap; }
+  .dining-room-heading > button { padding: 8px 12px; }
+  .room-entrance { background: var(--demo-surface); }
+  .room-layout-editor form { grid-template-columns: 1fr 1fr; }
+  .room-add-table > label:first-of-type { grid-column: 1 / -1; }
+  .room-table-actions button { font-size: 10px; padding-inline: 10px; }
+  .table-order-context .demo-secondary { font-size: 10px; }
+  .pickup-confirmation { padding: 24px; }
+  .pickup-confirmation h2 { font-size: 24px; }
+  .inventory-row-actions { gap: 10px; }
+  .inventory-row-actions .demo-secondary { min-height: 34px; padding: 7px 10px; }
+}

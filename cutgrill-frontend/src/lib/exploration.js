@@ -5,10 +5,11 @@ export const businessTypes = {
     description: "Bring your dining room, kitchen, and optional bar together. Try a service with sample dishes, tables, and orders.",
     suits: "Restaurants, cafés, bakeries, bars, delis, takeaways, and food trucks",
     features: [
-      { title: "Table orders", description: "Add or remove tables, choose a table, and build its order.", tab: "orders", action: "Try table orders" },
-      { title: "Menu & inventory", description: "Customize dish names, categories, prices, and available quantities.", tab: "inventory", action: "Try menu & pricing" },
+      { title: "Dining room & table orders", description: "Design your floor with tables and seating. Click a table to take its order and track service status.", tab: "room", action: "Explore the dining room" },
+      { title: "Menu View & online pickup", description: "Browse appetizers, main courses, desserts, kids’ dishes, and drinks. Place a sample pickup order for the kitchen.", tab: "menu", action: "Try online pickup" },
+      { title: "Menu & inventory", description: "Browse dish pictures, add or remove items, and save changes to prices and stock.", tab: "inventory", action: "Try menu & pricing" },
       { title: "Kitchen tickets", description: "Send an order to the kitchen and move its ticket from new to ready.", tab: "kitchen", action: "Try kitchen tickets" },
-      { title: "Checkout", description: "Review an order and complete a sample cash or card checkout.", tab: "orders", action: "Try checkout" },
+      { title: "Checkout & tips", description: "Settle a table bill or collect a pickup order. Card is selected by default, with an optional tip after payment.", tab: "room", action: "Try checkout" },
     ],
   },
   store: {
@@ -17,10 +18,10 @@ export const businessTypes = {
     description: "Explore a counter built around your products. Browse categories, customize stock and prices, and try a sample sale.",
     suits: "Grocery stores, supermarkets, convenience stores, produce shops, and specialty retail",
     features: [
-      { title: "Product categories", description: "Browse a categorized catalog and add products to a shopping basket.", tab: "orders", action: "Try the product catalog" },
+      { title: "Product categories", description: "Browse 36 pictured groceries across produce, dairy, bakery, pantry, beverages, and household essentials.", tab: "orders", action: "Try the product catalog" },
       { title: "Stock & pricing", description: "Edit product names, categories, prices, and stock quantities.", tab: "inventory", action: "Try inventory" },
-      { title: "Your own catalog", description: "Add a sample product and choose the category that suits your shop.", tab: "inventory", action: "Try adding a product" },
-      { title: "Checkout", description: "Adjust basket quantities and complete a sample cash or card sale.", tab: "orders", action: "Try checkout" },
+      { title: "Your own catalog", description: "Add or remove products, choose pictures, and save prices to update the checkout catalog.", tab: "inventory", action: "Try adding a product" },
+      { title: "Checkout & tips", description: "Try card checkout, followed by an optional tip. The tipping flow can be customized for your store.", tab: "orders", action: "Try checkout" },
     ],
   },
 };

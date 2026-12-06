@@ -1,3 +1,28 @@
+VERSION 3 — DINING ROOM AND ONLINE PICKUP
+- Add a visual floor plan with eight starting tables, shapes, seating, live
+  order statuses, and layout editing with add/remove/reorder actions.
+- Click a table to open its order. Use smaller 56–64px menu pictures, search,
+  category tabs, and mobile shortcuts to the order basket.
+- Add Menu View with sample online pickup ordering, customer/time details,
+  confirmation, shared stock reservation, kitchen tickets, and pickup collection.
+- Add six menu items per category: Appetizers, Main Course, Desserts, Kids’ Menu,
+  Beverages, and optional Bar (30 food/non-bar items; 36 including the bar).
+- Replace Customize your demo with Set up bar and clearly named business settings.
+- Expand groceries to 36 products in six categories, with matching pictures.
+- Replace long inventory forms with searchable rows and individual edit controls.
+- Verify 23 behavior tests, build/lint, and browser flows for dining, pickups,
+  kitchen progression, collection/payment/tips, bar setup, layout edits, inventory
+  price saves, and narrow-screen width.
+
+VERSION 2 FEATURES INCLUDED IN VERSION 3
+- Default to Card payment and show an optional tip step after sample payment.
+- Offer percentage/custom/no-tip choices with a customization note and final totals.
+- Add generated pictures to restaurant and grocery catalogs and inventory.
+- Expand groceries to 12 ordinary products and the restaurant to 9 food/drink items.
+- Add picture selection, saved catalog edits, and reversible item removal.
+- Add 5 preset themes, a personal theme editor, contrast checks, and browser persistence.
+- Verify 16 demo behavior/theme tests and browser flows for both business modes.
+
 CUT GRILL / CODEVIRT UI UPDATE — DECEMBER 6, 2026
 - Added the selected CG logo and “A product of CodeVirt” attribution.
 - Added a shared responsive login/signup layout and pricing contact email.

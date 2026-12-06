@@ -27,7 +27,7 @@ export default function ExplorePage() {
             <p className="explore-kicker">CUT GRILL FOR {config.name.toUpperCase()}</p>
             <h1 id="feature-title">{config.title}</h1>
             <p className="explore-intro">{config.description}</p>
-            <Link className="explore-primary" to={demoLink("orders")}>Try it out <span aria-hidden="true">↗</span></Link>
+            <Link className="explore-primary" to={demoLink(business === "restaurant" ? "room" : "orders")}>Try it out <span aria-hidden="true">↗</span></Link>
             <p className="explore-demo-note">Interactive demo · Sample data · No account needed</p>
           </div>
           <aside className="explore-fit">
@@ -35,6 +35,7 @@ export default function ExplorePage() {
             <h2>Built around your business</h2>
             <p>{config.suits}.</p>
             <p>Make it your own with your business name, categories, prices, and {business === "restaurant" ? "table setup" : "product catalog"}.</p>
+            <p>Inside the demo, choose from five POS themes or create a personal theme.</p>
             {business === "restaurant" && <label className="explore-bar"><input type="checkbox" checked={includeBar} onChange={(event) => setIncludeBar(event.target.checked)} /><span><strong>Add bar to the demo</strong><small>Try drinks and bar inventory alongside food.</small></span></label>}
           </aside>
         </section>
@@ -42,7 +43,7 @@ export default function ExplorePage() {
           <div className="explore-section-title"><h2 id="features-heading">Explore the features. Then try them.</h2><p>Choose a workflow to jump straight into the demo.</p></div>
           <div className="explore-feature-grid">
             {config.features.map((feature, index) => <article key={feature.title} className="explore-feature"><span className="explore-feature-number">0{index + 1}</span><h3>{feature.title}</h3><p>{feature.description}</p><Link to={demoLink(feature.tab)}>{feature.action} <span aria-hidden="true">→</span></Link></article>)}
-            {business === "restaurant" && includeBar && <article className="explore-feature explore-bar-feature"><span className="explore-feature-number">05</span><h3>Bar & drinks</h3><p>Include a drinks category, set beverage prices, and add drinks to table orders.</p><Link to={demoLink("inventory")}>Try bar inventory <span aria-hidden="true">→</span></Link></article>}
+            {business === "restaurant" && includeBar && <article className="explore-feature explore-bar-feature"><span className="explore-feature-number">{String(config.features.length + 1).padStart(2, "0")}</span><h3>Bar & drinks</h3><p>Include a drinks category, set beverage prices, and add drinks to table orders.</p><Link to={demoLink("inventory")}>Try bar inventory <span aria-hidden="true">→</span></Link></article>}
           </div>
         </section>
         <footer className="explore-contact">Let’s tailor Cut Grill to your business. <a href="mailto:contact@codevirt.com">Contact CodeVirt for pricing →</a></footer>

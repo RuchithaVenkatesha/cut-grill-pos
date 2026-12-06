@@ -1,0 +1,96 @@
+{
+  "mode": "built-in image generation",
+  "assets": [
+    {
+      "file": "restaurant-a-v3.png",
+      "columns": 3,
+      "rows": 3,
+      "subjects": [
+        "bruschetta on toasted bread",
+        "a bowl of creamy tomato soup",
+        "crispy vegetable spring rolls",
+        "loaded nachos with cheese and salsa",
+        "grilled chicken breast with vegetables",
+        "a margherita pizza",
+        "a bowl of creamy Alfredo pasta",
+        "a bowl of vegetable biryani",
+        "vanilla ice cream in a small dessert bowl"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: photographic catalog sprite atlas for the Cut Grill POS sample app. Create a SQUARE canvas divided into EXACTLY 3 COLUMNS and 3 ROWS, 9 equally sized square photo cells, perfectly regular contact sheet with no gutters, borders, margins, captions, labels, words, branding, barcodes or watermarks. Each cell is an independent professional realistic product/food photograph on a pale warm neutral backdrop, consistent soft studio daylight, realistic appetizing textures. Whole subject centered within the center 75% of each cell, with breathing room, no objects crossing cell boundaries. Precise row-major order, left to right across each row, top to bottom: 1: bruschetta on toasted bread; 2: a bowl of creamy tomato soup; 3: crispy vegetable spring rolls; 4: loaded nachos with cheese and salsa; 5: grilled chicken breast with vegetables; 6: a margherita pizza; 7: a bowl of creamy Alfredo pasta; 8: a bowl of vegetable biryani; 9: vanilla ice cream in a small dessert bowl. No people or hands. Do not merge subjects into a shared scene. The exact regular grid will be displayed as individual small catalog pictures using CSS, so keep every cell distinct and consistently framed."
+    },
+    {
+      "file": "restaurant-b-v3.png",
+      "columns": 3,
+      "rows": 3,
+      "subjects": [
+        "a slice of cheesecake",
+        "a slice of chocolate layer cake",
+        "a glass of fruit and yogurt parfait",
+        "gulab jamun in a small ceramic bowl",
+        "a small kids cheese pizza",
+        "a plate of chicken nuggets",
+        "a bowl of macaroni and cheese",
+        "two mini vegetarian burger sliders",
+        "a small kids bowl of cheesy penne pasta"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: photographic catalog sprite atlas for the Cut Grill POS sample app. Create a SQUARE canvas divided into EXACTLY 3 COLUMNS and 3 ROWS, 9 equally sized square photo cells, perfectly regular contact sheet with no gutters, borders, margins, captions, labels, words, branding, barcodes or watermarks. Each cell is an independent professional realistic product/food photograph on a pale warm neutral backdrop, consistent soft studio daylight, realistic appetizing textures. Whole subject centered within the center 75% of each cell, with breathing room, no objects crossing cell boundaries. Precise row-major order, left to right across each row, top to bottom: 1: a slice of cheesecake; 2: a slice of chocolate layer cake; 3: a glass of fruit and yogurt parfait; 4: gulab jamun in a small ceramic bowl; 5: a small kids cheese pizza; 6: a plate of chicken nuggets; 7: a bowl of macaroni and cheese; 8: two mini vegetarian burger sliders; 9: a small kids bowl of cheesy penne pasta. No people or hands. Do not merge subjects into a shared scene. The exact regular grid will be displayed as individual small catalog pictures using CSS, so keep every cell distinct and consistently framed."
+    },
+    {
+      "file": "restaurant-c-v3.png",
+      "columns": 3,
+      "rows": 3,
+      "subjects": [
+        "a small kids cup of fresh cut mixed fruit",
+        "a tall glass of iced tea",
+        "a glass of orange juice",
+        "a glass of mango smoothie",
+        "a cup of hot chocolate",
+        "a stemmed glass of red wine",
+        "a stemmed glass of white wine",
+        "a mojito cocktail with mint and lime",
+        "whiskey on ice in a short tumbler"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: photographic catalog sprite atlas for the Cut Grill POS sample app. Create a SQUARE canvas divided into EXACTLY 3 COLUMNS and 3 ROWS, 9 equally sized square photo cells, perfectly regular contact sheet with no gutters, borders, margins, captions, labels, words, branding, barcodes or watermarks. Each cell is an independent professional realistic product/food photograph on a pale warm neutral backdrop, consistent soft studio daylight, realistic appetizing textures. Whole subject centered within the center 75% of each cell, with breathing room, no objects crossing cell boundaries. Precise row-major order, left to right across each row, top to bottom: 1: a small kids cup of fresh cut mixed fruit; 2: a tall glass of iced tea; 3: a glass of orange juice; 4: a glass of mango smoothie; 5: a cup of hot chocolate; 6: a stemmed glass of red wine; 7: a stemmed glass of white wine; 8: a mojito cocktail with mint and lime; 9: whiskey on ice in a short tumbler. No people or hands. Do not merge subjects into a shared scene. The exact regular grid will be displayed as individual small catalog pictures using CSS, so keep every cell distinct and consistently framed."
+    },
+    {
+      "file": "grocery-a-v3.png",
+      "columns": 3,
+      "rows": 4,
+      "subjects": [
+        "a bunch of fresh carrots",
+        "fresh spinach leaves in a simple clear bag",
+        "a small paper bag of potatoes",
+        "a block of cheddar cheese in plain clear wrap",
+        "a stick of butter on its wrapper",
+        "paneer cubes in a plain clear food container",
+        "a whole wheat bread loaf in a plain bag",
+        "two croissants",
+        "three plain bagels",
+        "a small stack of flour tortillas",
+        "two blueberry muffins",
+        "a simple unbranded paper bag of flour"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: photographic catalog sprite atlas for the Cut Grill POS sample app. Create a PORTRAIT width:height 3:4 canvas divided into EXACTLY 3 COLUMNS and 4 ROWS, 12 equally sized square photo cells, perfectly regular contact sheet with no gutters, borders, margins, captions, labels, words, branding, barcodes or watermarks. Each cell is an independent professional realistic product/food photograph on a pale warm neutral backdrop, consistent soft studio daylight, realistic appetizing textures. Whole subject centered within the center 75% of each cell, with breathing room, no objects crossing cell boundaries. Precise row-major order, left to right across each row, top to bottom: 1: a bunch of fresh carrots; 2: fresh spinach leaves in a simple clear bag; 3: a small paper bag of potatoes; 4: a block of cheddar cheese in plain clear wrap; 5: a stick of butter on its wrapper; 6: paneer cubes in a plain clear food container; 7: a whole wheat bread loaf in a plain bag; 8: two croissants; 9: three plain bagels; 10: a small stack of flour tortillas; 11: two blueberry muffins; 12: a simple unbranded paper bag of flour. No people or hands. Do not merge subjects into a shared scene. The exact regular grid will be displayed as individual small catalog pictures using CSS, so keep every cell distinct and consistently framed."
+    },
+    {
+      "file": "grocery-b-v3.png",
+      "columns": 3,
+      "rows": 4,
+      "subjects": [
+        "a plain unbranded paper bag of white sugar",
+        "an unbranded open tin of red kidney beans",
+        "an unbranded clear bottle of apple juice",
+        "an unbranded clear bottle of orange juice",
+        "a simple unbranded bag of ground coffee with a few coffee beans",
+        "an unbranded box with a few black tea bags",
+        "an unbranded clear bottle of dark cola",
+        "a plain clear pump bottle of green dish soap",
+        "an unbranded plastic jug of laundry detergent",
+        "two rolls of white toilet paper",
+        "a pack of kitchen cleaning sponges",
+        "a neatly folded roll of black garbage bags"
+      ],
+      "prompt": "Use case: product-mockup. Asset type: photographic catalog sprite atlas for the Cut Grill POS sample app. Create a PORTRAIT width:height 3:4 canvas divided into EXACTLY 3 COLUMNS and 4 ROWS, 12 equally sized square photo cells, perfectly regular contact sheet with no gutters, borders, margins, captions, labels, words, branding, barcodes or watermarks. Each cell is an independent professional realistic product/food photograph on a pale warm neutral backdrop, consistent soft studio daylight, realistic appetizing textures. Whole subject centered within the center 75% of each cell, with breathing room, no objects crossing cell boundaries. Precise row-major order, left to right across each row, top to bottom: 1: a plain unbranded paper bag of white sugar; 2: an unbranded open tin of red kidney beans; 3: an unbranded clear bottle of apple juice; 4: an unbranded clear bottle of orange juice; 5: a simple unbranded bag of ground coffee with a few coffee beans; 6: an unbranded box with a few black tea bags; 7: an unbranded clear bottle of dark cola; 8: a plain clear pump bottle of green dish soap; 9: an unbranded plastic jug of laundry detergent; 10: two rolls of white toilet paper; 11: a pack of kitchen cleaning sponges; 12: a neatly folded roll of black garbage bags. No people or hands. Do not merge subjects into a shared scene. The exact regular grid will be displayed as individual small catalog pictures using CSS, so keep every cell distinct and consistently framed."
+    }
+  ]
+}

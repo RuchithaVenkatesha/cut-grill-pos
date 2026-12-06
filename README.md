@@ -89,14 +89,48 @@ Choose **Explore application** on the login or signup page, then select
 Restaurant or Grocery Store to open its feature page. **Try it out** starts
 an interactive demo; individual feature links open the relevant demo workflow.
 
-The restaurant demo includes editable tables, food and optional bar orders,
-menu pricing, inventory, kitchen ticket progress, and sample checkout. The
+The restaurant demo starts with a visual dining room. Click a table to open
+its order. Edit layout lets you add/remove tables, change round/square/rectangle
+shapes and seat counts, and move tables through the floor layout. Table status
+tracks open orders, kitchen preparation, readiness, and checkout.
+
+**Menu View** offers a customer-style online pickup flow: browse/search dishes,
+build a separate pickup basket, enter a name and pickup time, and place a sample
+order. Pickup orders reserve sample stock and appear in kitchen tickets and
+the dining room's service overview. Staff collect payment on pickup with Card
+selected by default and an optional tip. All pickup and dining data share the
+same open demo session; refresh clears the sample session.
+
+The menu has six items each in Appetizers, Main Course, Desserts, Kids’ Menu,
+and Beverages, plus six optional bar drinks. **Set up bar** controls the bar
+name, seat count, drink menu/inventory, and bar counter in the room. Compact
+56–64 pixel dish pictures leave room for ordering controls.
+
+The restaurant demo also includes menu pricing, inventory, kitchen ticket
+progress, and sample checkout. The
 grocery demo includes product categories, stock and pricing, custom catalog
 items, and sample checkout. Both let visitors customize the business name
 and currency display. Changing currency does not convert sample prices.
 
-Demo data stays in browser memory while the demo is open. Refreshing or
-leaving the demo resets it. Demo orders and customization do not write to
+Both demos include pictured catalogs and inventory editors, reversible item
+removal, and 36 everyday grocery products in six categories. Save inventory
+edits to update the checkout catalog. Card is the default payment method;
+after a successful sample payment, visitors can choose a percentage tip,
+enter a custom tip, or finish without a tip. The final receipt includes the tip.
+Tipping options and checkout flow can be customized for a business.
+
+The Theme control offers Classic, Forest, Ocean, Plum, and Midnight, plus a
+personal theme editor with page, panel, text, and accent colors. Theme choices
+are saved in this browser and shared between the two demos. Low-contrast
+personal themes are rejected to keep text readable. Sample photos were
+generated with the built-in image generation tool; prompts and asset details
+are in `cutgrill-frontend/public/catalog/ASSETS.json` and `ASSETS_V3.json`.
+Inventory is a searchable compact list with an Edit action per product;
+saved changes are reflected in table ordering, online pickup, and store checkout.
+
+Catalog and order data stay in browser memory while the demo is open.
+Refreshing or leaving the demo resets them; saved themes persist in browser
+storage. Demo orders and customization do not write to
 the staff POS database. Cash and card checkout are simulated and collect
 no real payment.
 
