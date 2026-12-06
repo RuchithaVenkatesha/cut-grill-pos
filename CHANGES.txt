@@ -1,3 +1,8 @@
+BROWSER BRANDING
+- Replace the starter Vite favicon with the compact Cut Grill CG monogram.
+- Include SVG, PNG, multi-size ICO, and Apple touch icons, versioned HTML links,
+  and a script to regenerate the raster assets from the SVG source.
+
 ORGANIZATION ONBOARDING AND STAFF LOGIN PREVIEW
 - Temporarily disable staff login controls and block form submission in the
   preview. Show a clear availability note; setup inquiries and demos stay active.

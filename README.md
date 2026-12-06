@@ -204,6 +204,24 @@ For PostgreSQL, supply a SQLAlchemy asyncpg URL and the TLS options required by
 your database provider. External PostgreSQL connectivity is not part of the local
 SQLite verification.
 
+## Browser-tab branding
+
+The frontend uses a compact CG monogram favicon in the approved charcoal
+(`#2F363C`) and orange (`#EF7502`), with a white backing for light/dark tabs.
+SVG, 32px PNG, multi-size ICO, and 180px Apple touch icons are included in
+`cutgrill-frontend/public`. The `?v=cg1` URLs distinguish them from a cached
+starter favicon. To regenerate the raster icon files from the SVG source:
+
+```bash
+cd cutgrill-frontend
+python scripts/build-icons.py  # requires Pillow; not part of the Node build
+```
+
+The checked-in generated icons require no extra build dependencies. Vite copies
+them into the production `dist` folder. Deploy a fresh frontend build through
+your existing Cloudflare pipeline to update the hosted site's tab icon. A
+local code change alone does not change the live domain.
+
 ## Validation
 
 After installing dependencies and building the frontend:

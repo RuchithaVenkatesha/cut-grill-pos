@@ -1,0 +1,14 @@
+CUT GRILL BROWSER ICONS
+
+favicon.svg is a compact vector adaptation of the approved CG monogram,
+without the small wordmark so the icon stays legible in browser tabs.
+Charcoal: #2F363C. Orange: #EF7502. White backing: #FFFFFF.
+
+The matching generated files are favicon-32x32.png, favicon.ico (16/32/48 px),
+and apple-touch-icon.png (180 px). These are rendered from the SVG source.
+Regenerate with: python scripts/build-icons.py (requires Pillow).
+The original full Cut Grill logo at brand/cut-grill-cg.png is unchanged.
+
+index.html references each icon with ?v=cg1 to give the updated icon a fresh
+URL for browsers that previously cached the starter Vite favicon. A new
+deployment is required for the hosted site to receive these files.
