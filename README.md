@@ -10,7 +10,10 @@ pinned: false
 short_description: Restaurant ordering, live kitchen tickets, and inventory
 ---
 
-# CutGrill POS
+# Cut Grill POS
+
+A product of **CodeVirt**. For customization and pricing, contact
+[contact@codevirt.com](mailto:contact@codevirt.com).
 
 CutGrill, formerly CounterLeaf, is a restaurant POS demonstration built with
 React/Vite, FastAPI, and SQLite. The Docker image serves the frontend, REST API,
@@ -65,6 +68,9 @@ python run.py
 Open http://127.0.0.1:7860. The single process serves these routes:
 
 - `/signup` and `/login`: trial registration and role-based login
+- `/explore/restaurant`: restaurant features and an optional bar preview
+- `/explore/store`: grocery store features
+- `/explore/restaurant/demo` and `/explore/store/demo`: interactive sample demos
 - `/order`: table orders, recent/online orders, settlement, and void approvals
 - `/kitchen`: authenticated live kitchen display with automatic reconnection
 - `/admin`: menu, pricing, stock, removal/restoration, and trial status
@@ -76,6 +82,23 @@ For frontend development, run the backend on port 7860 and `npm run dev` in the
 frontend directory. Vite proxies `/api`, including WebSockets, to the backend.
 The deployed app uses the current host automatically; no localhost API URL or
 separate frontend/backend Space is needed.
+
+## Explore without an account
+
+Choose **Explore application** on the login or signup page, then select
+Restaurant or Grocery Store to open its feature page. **Try it out** starts
+an interactive demo; individual feature links open the relevant demo workflow.
+
+The restaurant demo includes editable tables, food and optional bar orders,
+menu pricing, inventory, kitchen ticket progress, and sample checkout. The
+grocery demo includes product categories, stock and pricing, custom catalog
+items, and sample checkout. Both let visitors customize the business name
+and currency display. Changing currency does not convert sample prices.
+
+Demo data stays in browser memory while the demo is open. Refreshing or
+leaving the demo resets it. Demo orders and customization do not write to
+the staff POS database. Cash and card checkout are simulated and collect
+no real payment.
 
 ## Demo accounts
 
@@ -127,6 +150,14 @@ After installing dependencies and building the frontend:
 
 ```bash
 python tests/smoke.py
+```
+
+Run the frontend demo behavior checks from `cutgrill-frontend`:
+
+```bash
+node --test tests/demo.test.mjs
+npm run build
+npm run lint
 ```
 
 The test starts a disposable local server and database, disables outbound email,

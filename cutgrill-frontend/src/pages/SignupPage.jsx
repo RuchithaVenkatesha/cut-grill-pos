@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
+import AuthLayout, { PricingContact } from "../components/AuthLayout";
 import "../components/ui.css";
 
 export default function SignupPage() {
@@ -36,43 +37,47 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="auth-screen">
-      <form className="card auth-card" onSubmit={handleSubmit}>
-        <h1 className="auth-title">Start your free trial</h1>
-        <p className="auth-sub">7 days, full access. No card needed.</p>
+    <AuthLayout>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <h1 className="auth-title">Create your account</h1>
+        <p className="auth-sub">Set up your Cut Grill workspace.</p>
 
         <div className="field">
-          <label>Full name</label>
-          <input value={form.fullName} onChange={update("fullName")} placeholder="Jane Owner" />
+          <label htmlFor="signup-name">Full name</label>
+          <input id="signup-name" autoComplete="name" required value={form.fullName} onChange={update("fullName")} placeholder="Jane Owner" />
         </div>
         <div className="field">
-          <label>Username</label>
-          <input value={form.username} onChange={update("username")} placeholder="jane.owner" />
+          <label htmlFor="signup-username">Username</label>
+          <input id="signup-username" autoComplete="username" required value={form.username} onChange={update("username")} placeholder="jane.owner" />
         </div>
         <div className="field">
-          <label>Email</label>
+          <label htmlFor="signup-email">Email</label>
           <input
+            id="signup-email"
             type="email"
+            autoComplete="email"
+            required
             value={form.email}
             onChange={update("email")}
-            placeholder="jane@yourrestaurant.com"
+            placeholder="jane@yourbusiness.com"
           />
         </div>
         <div className="field">
-          <label>Password</label>
-          <input type="password" minLength={8} maxLength={72} required value={form.password} onChange={update("password")} />
+          <label htmlFor="signup-password">Password</label>
+          <input id="signup-password" type="password" autoComplete="new-password" minLength={8} maxLength={72} required value={form.password} onChange={update("password")} />
         </div>
 
-        {error && <p className="error-text">{error}</p>}
+        {error && <p className="error-text" role="alert">{error}</p>}
 
-        <button className="btn btn-primary" type="submit" disabled={loading} style={{ width: "100%" }}>
+        <button className="btn auth-submit" type="submit" disabled={loading}>
           {loading ? "Creating account..." : "Create account"}
         </button>
 
-        <p className="muted" style={{ marginTop: 16, fontSize: 13 }}>
+        <p className="auth-account-link">
           Already have an account? <Link to="/login">Log in</Link>
         </p>
+        <PricingContact />
       </form>
-    </div>
+    </AuthLayout>
   );
 }

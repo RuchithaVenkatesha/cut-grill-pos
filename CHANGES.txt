@@ -1,3 +1,14 @@
+CUT GRILL / CODEVIRT UI UPDATE — DECEMBER 6, 2026
+- Added the selected CG logo and “A product of CodeVirt” attribution.
+- Added a shared responsive login/signup layout and pricing contact email.
+- Added business suitability and customization copy to the application explorer.
+- Added separate Restaurant and Grocery Store feature pages with demo links.
+- Added interactive sample demos for table orders, an optional bar, kitchen
+  tickets, categorized products, inventory/pricing, catalog editing, and checkout.
+- Added demo customization, reset, stock validation, and frozen kitchen prices.
+- Added eight automated demo behavior checks and documented sample-data limits.
+- Restored missing Git/Docker ignores and frontend lint configuration.
+
 CHANGES FOR HUGGING FACE
 - Added root README YAML metadata, Dockerfile, .dockerignore, and run.py.
 - Serve React, /api routes, and WebSockets together on port 7860.

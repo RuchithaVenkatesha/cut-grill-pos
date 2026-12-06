@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
+import AuthLayout, { PricingContact } from "../components/AuthLayout";
 import "../components/ui.css";
 
 export default function LoginPage() {
@@ -27,30 +28,31 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="auth-screen">
-      <form className="card auth-card" onSubmit={handleSubmit}>
+    <AuthLayout>
+      <form className="auth-form" onSubmit={handleSubmit}>
         <h1 className="auth-title">Welcome back</h1>
-        <p className="auth-sub">Log in to CutGrill.</p>
+        <p className="auth-sub">Log in to your Cut Grill workspace.</p>
 
         <div className="field">
-          <label>Username</label>
-          <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="ana.reyes" />
+          <label htmlFor="login-username">Username</label>
+          <input id="login-username" autoComplete="username" required value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Your username" />
         </div>
         <div className="field">
-          <label>Password</label>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <label htmlFor="login-password">Password</label>
+          <input id="login-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
 
-        {error && <p className="error-text">{error}</p>}
+        {error && <p className="error-text" role="alert">{error}</p>}
 
-        <button className="btn btn-primary" type="submit" disabled={loading} style={{ width: "100%" }}>
+        <button className="btn auth-submit" type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
         </button>
 
-        <p className="muted" style={{ marginTop: 16, fontSize: 13 }}>
-          New here? <Link to="/signup">Start a free trial</Link>
+        <p className="auth-account-link">
+          New here? <Link to="/signup">Create an account</Link>
         </p>
+        <PricingContact />
       </form>
-    </div>
+    </AuthLayout>
   );
 }

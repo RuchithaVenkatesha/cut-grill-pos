@@ -6,6 +6,8 @@ import OrderScreen from "./pages/OrderScreen";
 import KitchenDisplay from "./pages/KitchenDisplay";
 import AdminDashboard from "./pages/AdminDashboard";
 import Storefront from "./pages/Storefront";
+import ExplorePage from "./pages/ExplorePage";
+import DemoPage from "./pages/DemoPage";
 
 function Protected({ children, roles }) {
   const { user } = useAuth();
@@ -20,6 +22,8 @@ function AppRoutes() {
       <Route path="/shop" element={<Storefront />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
+      <Route path="/explore/:business" element={<ExplorePage />} />
+      <Route path="/explore/:business/demo" element={<DemoPage />} />
       <Route
         path="/order"
         element={
